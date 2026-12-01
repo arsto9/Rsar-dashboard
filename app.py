@@ -42,7 +42,7 @@ html, body, [class*="css"], .stApp { font-family: 'Cairo', sans-serif; }
 }
 .stApp::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:999990;
   background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); opacity:.35; }
-header[data-testid="stHeader"] { background: transparent; }
+header[data-testid="stHeader"] { background: rgba(4,7,12,.88); backdrop-filter: blur(6px); border-bottom: 1px solid #0f3a2e; }
 footer, [data-testid="stDecoration"], [data-testid="stAppDeployButton"] { display:none !important; }
 .block-container { padding-top: 2.2rem; }
 [data-testid="stMarkdownContainer"], [data-testid="stSidebar"] { direction: rtl; text-align: right; }
@@ -54,7 +54,7 @@ h1, h2, h3 { letter-spacing: .2px; }
   border-left: 1px solid var(--line); box-shadow: -10px 0 40px rgba(0,255,156,.04); }
 .brand { font-family: 'Orbitron', sans-serif; font-size: 27px; font-weight: 800; color: var(--neon); letter-spacing: 4px;
   text-shadow: 0 0 8px rgba(0,255,156,.75), 0 0 24px rgba(0,255,156,.35); direction: ltr; text-align: left; }
-.brand-sub { font-family: var(--mono); font-size: 10.5px; color: var(--dim); letter-spacing: 2.5px; direction: ltr; text-align: left; margin-top: -4px; }
+.brand-sub { font-family: var(--mono); font-size: 10.5px; color: var(--dim); letter-spacing: 1.2px; white-space: nowrap; direction: ltr; text-align: left; margin-top: -4px; }
 .glitch { position: relative; display: inline-block; }
 .glitch::before, .glitch::after { content: attr(data-t); position: absolute; left: 0; top: 0; width: 100%; }
 .glitch::before { color: #ff3b5c; animation: g1 3.2s infinite steps(1); }
@@ -92,6 +92,7 @@ h1, h2, h3 { letter-spacing: .2px; }
 .hero .term { font-family: var(--mono); font-size: 12.5px; color: var(--dim); direction: ltr; text-align: left; }
 .hero .term .p { color: var(--neon); } .hero .term .c { color: #e8f6ff; }
 .cur { display: inline-block; width: 8px; height: 15px; background: var(--neon); margin-left: 3px; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+.hero h1 a, .hero [data-testid="stHeaderActionElements"] { display: none !important; }
 .hero h1 { margin: 6px 0 0; font-size: 30px; font-weight: 800; color: #eafaff; text-shadow: 0 0 18px rgba(0,255,156,.18); }
 .hero .sub { color: #7fa6c4; font-family: var(--mono); font-size: 12px; margin-top: 2px; direction: ltr; text-align: right; letter-spacing: .4px; }
 
@@ -547,7 +548,9 @@ elif PAGE.startswith("🚨"):
     go_btn = c3.button("▶ RUN REPLAY", use_container_width=True)
     box = st.empty()
     if go_btn and len(a):
-        sample = a.sample(min(n, len(a)), random_state=int(time.time()) % 1000).sort_values("time")
+        rs = int(time.time()) % 1000   # عيّنة متوازنة: حصة متساوية لكل نوع هجوم، ثم ترتيب زمني
+        k = max(1, n // max(a["pred"].nunique(), 1))
+        sample = pd.concat([g.sample(min(k, len(g)), random_state=rs) for _, g in a.groupby("pred")]).sort_values("time")
         bar = st.progress(0)
         log = []
         for i, r in enumerate(sample.itertuples()):
