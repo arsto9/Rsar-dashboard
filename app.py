@@ -176,8 +176,10 @@ h1, h2, h3 { letter-spacing: .2px; }
 /* ---------- شاشة الإقلاع */
 .boot { position: fixed; inset: 0; z-index: 999999; background: #020406; display: flex; align-items: center; justify-content: center;
   pointer-events: none; animation: bootout 4s forwards; }
-.boot pre { font-family: var(--mono); font-size: 13.5px; color: #9fb9d0; line-height: 1.9; direction: ltr; text-align: left; margin: 0; padding: 0 18px; background: none; }
-.boot .l { display: block; opacity: 0; animation: fin .05s forwards; }
+.boot .scr { font-family: var(--mono) !important; font-size: 13.5px; color: #9fb9d0; line-height: 1.9; margin: 0; padding: 0 18px;
+  direction: ltr !important; text-align: left !important; unicode-bidi: isolate; }
+.boot .l { display: block; opacity: 0; animation: fin .05s forwards; white-space: pre; direction: ltr !important;
+  text-align: left !important; unicode-bidi: isolate; font-family: var(--mono) !important; }
 .boot .ok { color: var(--neon); } .boot .wr { color: var(--amber); } .boot .lg { color: var(--neon); font-family: 'Orbitron'; font-size: 22px; letter-spacing: 5px; text-shadow: 0 0 12px rgba(0,255,156,.6); }
 @keyframes fin { to { opacity: 1; } }
 @keyframes bootout { 0%, 82% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
@@ -306,9 +308,9 @@ if not st.session_state.get("booted"):
              ("ok", "[  OK  ] hybrid ensemble armed (0.5 · XGB + 0.5 · GNN)"),
              ("wr", "[ WARN ] MODE=REPLAY  recorded traffic, not live capture"), ("", ""),
              ("ok", "&gt; SOC console ready_")]
-    body = "".join(f'<span class="l {c}" style="animation-delay:{.12 + i * .22:.2f}s">{t or "&nbsp;"}</span>'
+    body = "".join(f'<span class="l {c}" dir="ltr" style="animation-delay:{.12 + i * .22:.2f}s">{t or "&nbsp;"}</span>'
                    for i, (c, t) in enumerate(lines))
-    html(f'<div class="boot"><pre>{body}</pre></div>')
+    html(f'<div class="boot" dir="ltr"><div class="scr" dir="ltr">{body}</div></div>')
 
 # ------------------------------------------------------------------ الشريط الجانبي
 st.sidebar.markdown('<div class="brand"><span class="glitch" data-t="GNN-IDS">GNN-IDS</span></div>'
