@@ -1,7 +1,8 @@
 streamlit
-joblib
 pandas
 numpy
+plotly
+networkx
+joblib
 xgboost
 scikit-learn
-plotly
